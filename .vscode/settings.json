@@ -1,0 +1,26 @@
+{
+  "cmake.configureOnOpen": true,
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+  "C_Cpp.default.cppStandard": "c++20",
+  "C_Cpp.default.cStandard": "c17",
+
+  // Enable clang-format on save for C/C++ files
+  "editor.formatOnSave": true,
+  "editor.detectIndentation": false,
+  "C_Cpp.clang_format_style": "file",
+
+  // Ensure C/C++ uses the Microsoft C/C++ formatter (clang-format under the hood)
+  "[cpp]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools"
+  },
+  "[c]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools"
+  },
+
+  // Treat .h as C++ headers for editor features/highlighting
+  "files.associations": {
+    "*.h": "cpp"
+  }
+}

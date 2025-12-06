@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nebula Playground GUI</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <h1>🌌 Nebula 数据结构 Playground</h1>
+        <p>这是一个纯前端的小工具，无需编译，直接打开即可体验链表、二叉树、图与并查集。</p>
+        <p class="hint">提示：该 GUI 旨在辅助理解，底层逻辑与 C++ 版本保持一致，但运行在浏览器中。</p>
+        <div class="cta-row">
+            <a class="cta" href="#list-card">体验链表</a>
+            <a class="cta" href="#tree-card">体验二叉树</a>
+            <a class="cta" href="#graph-card">体验图</a>
+            <a class="cta" href="#dsu-card">体验并查集</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="card" id="list-card">
+            <h2>链表 List</h2>
+            <p>输入整数序列（空格/逗号分隔），可选在头尾插入更多节点。</p>
+            <form id="listForm">
+                <label>
+                    节点序列
+                    <input type="text" id="listValues" placeholder="例：1 2 3 4" />
+                </label>
+                <div class="grid two">
+                    <label>
+                        头部插入
+                        <input type="text" id="listFront" placeholder="例：0" />
+                    </label>
+                    <label>
+                        尾部追加
+                        <input type="text" id="listBack" placeholder="例：9" />
+                    </label>
+                </div>
+                <button type="submit">生成链表</button>
+            </form>
+            <div class="result-box">
+                <p id="listSummary">还没有链表，快来构造一个！</p>
+                <div id="listChips" class="chip-row"></div>
+            </div>
+        </section>
+
+        <section class="card" id="tree-card">
+            <h2>二叉树 BinaryTree</h2>
+            <p>使用层序输入，<code>null</code>/<code>.</code> 表示空节点。</p>
+            <form id="treeForm">
+                <label>
+                    层序序列
+                    <input type="text" id="treeValues" placeholder="例：1 2 3 null 5 null 4" />
+                </label>
+                <button type="submit">构造二叉树</button>
+            </form>
+            <div class="result-box">
+                <p id="treeSummary">等待输入...</p>
+                <div id="treeLevels" class="tree-levels"></div>
+            </div>
+        </section>
+
+        <section class="card" id="graph-card">
+            <h2>图 Graph</h2>
+            <p>指定节点数量和边，浏览器会自动计算 BFS/DFS 以及最短步数。</p>
+            <form id="graphForm">
+                <div class="grid two">
+                    <label>
+                        节点数量
+                        <input type="number" id="graphNodes" min="1" placeholder="默认 5" />
+                    </label>
+                    <label>
+                        起点
+                        <input type="number" id="graphStart" min="0" placeholder="默认 0" />
+                    </label>
+                </div>
+                <label>
+                    边列表（任意分隔，示例：0-1 1-2 2-3）
+                    <textarea id="graphEdges" rows="3" placeholder="0-1 1-2 2-4"></textarea>
+                </label>
+                <button type="submit">构建图</button>
+            </form>
+            <div class="result-box">
+                <canvas id="graphCanvas" width="420" height="320" role="img" aria-label="graph preview"></canvas>
+                <div class="grid two">
+                    <div>
+                        <h3>遍历结果</h3>
+                        <p id="graphBfs">BFS：-</p>
+                        <p id="graphDfs">DFS：-</p>
+                    </div>
+                    <div>
+                        <h3>最短步数</h3>
+                        <pre id="graphDist">-</pre>
+                    </div>
+                </div>
+                <div>
+                    <h3>邻接表</h3>
+                    <pre id="graphAdj">-</pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="dsu-card">
+            <h2>并查集 Disjoint Set</h2>
+            <p>输入初始元素数量与想合并的下标对，浏览器将展示集合状况。</p>
+            <form id="dsuForm">
+                <div class="grid three">
+                    <label>
+                        初始大小
+                        <input type="number" id="dsuSize" min="1" placeholder="默认 6" />
+                    </label>
+                    <label>
+                        额外节点
+                        <input type="number" id="dsuExtra" min="0" placeholder="默认 0" />
+                    </label>
+                    <label>
+                        合并起点
+                        <input type="text" id="dsuPairs" placeholder="例：0 3, 1 2" />
+                    </label>
+                </div>
+                <button type="submit">执行合并</button>
+            </form>
+            <div class="result-box">
+                <p id="dsuSummary">当前组件：-</p>
+                <div id="dsuSets" class="set-flex"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>直接打开 <code>ui/index.html</code> 即可使用。想继续 C++ 版本？运行 <code>./build/app</code> 进入命令行体验。</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+BasedOnStyle: LLVM
+
+# Indentation
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+IndentCaseLabels: true
+IndentPPDirectives: AfterHash
+
+# Line length and wrapping
+ColumnLimit: 100
+ReflowComments: true
+
+# Braces and short constructs
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+# Namespaces and access labels
+NamespaceIndentation: None
+AccessModifierOffset: -4
+FixNamespaceComments: true
+
+# Includes
+SortIncludes: true
+IncludeBlocks: Preserve
+
+# Calls/params
+BinPackArguments: false
+BinPackParameters: false
+
+# Constructors
+BreakConstructorInitializers: BeforeComma
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
+
+# Spacing and pointers/refs
+SpaceBeforeParens: ControlStatements
+SpacesInAngles: Never
+SpaceAfterCStyleCast: true
+DerivePointerAlignment: false
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+# C++11 brace-list formatting
+Cpp11BracedListStyle: true
+
